@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog de Amor - Cinnamoroll</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #9bd3ff;
+      --secondary: #ffd7e6;
+      --accent: #ff9ecb;
+      --bg: #f7fbff;
+      --text: #123;
+      --card: #fff;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 48px;
+      letter-spacing: 1px;
+    }
+
+    nav { margin-top: 10px; }
+
+    nav a {
+      margin: 0 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+    nav a:hover { opacity: 0.7; }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(to bottom, #ffffff, #eaf7ff);
+    }
+
+    .hero img {
+      max-width: 180px;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero h2 {
+      font-family: 'Sacramento', cursive;
+      font-size: 36px;
+      color: #0c4b6a;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 60px;
+      scroll-margin-top: 100px; /* para que el scroll pare en el título */
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #0c4b6a;
+      font-weight: 600;
+    }
+
+    section h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      color: #0c4b6a;
+      text-align: center;
+    }
+
+    article {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    article:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    article p { margin-bottom: 14px; }
+
+    #Temerezco, #aburrime { text-align: center; }
+    #Temerezco article, #aburrime article {
+      display: inline-block;
+      text-align: left;
+      max-width: 700px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .gallery img.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 20px;
+      margin-top: 30px;
+    }
+    .timeline div { margin-bottom: 20px; position: relative; }
+    .timeline div::before {
+      content: "💙";
+      position: absolute;
+      left: -34px;
+      top: 0;
+      font-size: 20px;
+    }
+    .timeline h4 { color: var(--accent); margin-bottom: 6px; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+    }
+    footer p { margin: 0; }
+
+    #topBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+      display: none;
+      transition: background 0.3s;
+    }
+    #topBtn:hover { background: #ff7bab; }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 12px; }
+      .hero h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>1 Mes con vos</h1>
+    <nav>
+      <a href="#cartas">Cartas</a>
+      <a href="#porque">Por que te amo</a>
+      <a href="#fotos">Nuestras fotos</a>
+      <a href="#Vos">Vos</a>
+      <a href="#Temerezco">Te Merezco?</a>
+      <!-- nueva opcion agregada en el nav -->
+      <a href="#aburrime">Aburrime?</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="imgs/cinnamoroll.png" alt="Cinnamoroll">
+    <h2>1 mes = primera web</h2>
+    <p>En esta primera web puess te cuento todo lo bien que me hiciste. Lo tanto que te amo, las cosas hermosas que hicimos y hasta una galeria de fotoss. Espero que no te pongas sensible
+      o llores (no llores porfavor)
+    </p>
+  </section>
+
+  <main class="container">
+    <section id="cartas">
+      <h2>Cartas</h2>
+      <article>
+        <h3>Cartas</h3>
+        <p>Si amor, no soy tanto de hacer cartas peroo siempre cada vez que tengo ganas de escribirte algo lindo lo hago en una hermosa carta, siempre hago cartas por que me acuerdo de lo tan perfecta y hermosa que sos
+          Literalmetne no soy de hacer tanto cartas pero por vos, mi lado amoroso y mi lado de hacer cartas revivio literalmente amor por que sos una mujer perfecta
+        </p>
+      </article>
+
+      <article>
+        <h3>Recuerdos</h3>
+        <p>Cada vez que miro una foto sobre nosotros o alguna foto tuya te juro que me pongo re contento por que literalmente te veo feliz y verte feliz a vos significa que te hago bien siempre y eso siempre pretendo, hacerte bien <br><br>
+          La posta es que cada vez que hacemos algo juntos mi niño chiquito se pone re contra feliz literalmente, por que literal mi lado infantil sale a la luz una vez mas por que mi lado infantil, amoroso literalmente no se lo muestro a nadie por que no me gusta directamente por cosas que me hicieron, pero con vos no pasa lo mismo.
+        </p>
+      </article>
+    </section>
+
+    <section id="porque">
+      <h2>Por que te amo</h2>
+      <article>
+        <p>Por que decidi confiar en vos una vez mas, si bianca. Antes de conocerte no queria amar a nadie y queria estar solo hasta que llegaste vos y no se que hiciste que me hiciste cambiar de pensamiento, decidi amar una vez mas y la posta es que no me arrepiento de nada a verte amado y todavia te sigo amando como si fuera el primer dia que hablamos esa llamada que tanto te gusto por que te aclare las cosas desde un principio. <br><br>
+          Como eran las cosas conmigo que eran totalmente diferentes las cosas en una relacion conmigo y hasta decidiste creer en el amor una vez mas
+        </p>
+      </article>
+    </section>
+
+    <section id="Vos">
+      <h2>Bianca</h2>
+      <article>
+        <p>Bianca, lo tanto que te amo es una barbaridad. Si asi sin filtro es una banda lo tanto que te amo y vos te vas a preguntar que ¿hiciste para enamorarme? la repuesta corta es ni yo se, yo creo que lo tan hermosa que sos mentalmente es lo que mas me atrajo de vos, tu hermosa voz, tu cuerpo, tu cara, tus labios, tus manos tu todo bian me enamoro de vos. <br><br>
+        Literalmente puedo hacerte una lista re grande de las cosas que me enamoraron de vos desde un principio que a ver, te vi por instagram y la posta es que dije fua que hermosa piba y desde un primer momento no crei que me dabas bola por que para mi eras re hermosa y como la vida es una te mande el mensaje que nos cambio a los dos "qondaa", mensaje que mande yo y no me arrepiento de nada en a verlo mandado. <br><br>
+      La posta es que ni yo se como ese mensaje tan simple nos enamoro a los dos y literalmente tenemos una re conexion y por eso es que siempre estamos juntos y siempre hacemos las cosas bien, por quie nos amamos literalmente los dos y nos queremos tanto y nos amamos tanto que siemrpe vamos a resolver las cosas, por que nos amamos y por que una de las reglas que pusimos fue "Siempre arreglar las cosas"</p>
+      </article>
+    </section>
+
+    <section id="Temerezco">
+      <h3>Te merezco?</h3>
+      <article>
+        <p>
+        "t merezco?" Aun que no lo creas, esa noche el dia jueves 19 me dijiste eso y me puse a recapacitar y a pensar si realmente "me merecias o no?" Merecer, yo no lo veo asi y jamas lo voy a ver asi gorda. Vos sos mi novia y no es cuestion de merecerme o ganarme Bianca, vos sos mi novia y jamas voy a cambiar de opiniones y esa noche te pusiste mal por que estabas sensible y me dijiste eso, la verdad que jamas deberias verlo de esa manera, de merecerme o no. Yo apareci en tu vida y nada y nadie me va a hacer cambiar de opinion por que sos mi novia y sos la persona a quien paso tiempo y valoro una banda el tiempo que paso con vos amor mio por que directamente me encanta y no tengo por que definir xq me encanta pasar tiempo con vos. <br><br>
+        Mi tiempo que paso con vos es el tiempo donde puedo estar bien conmigo mismo y yo te amo a amar tal cual sos, ya te lo dije ¿por que te amo tanto?, son preguntas que no se pueden responder por que algo que estoy totalmente seguro es que te amo una banda y me tenes te enamorado por cada cosa que haces me re enamora. Y como te lo dije y te lo voy a decir y repitiendo hasta que me quede sin aire (entendelo rapido xq me muero) Te amo y si, me mereces por que me haces bien y yo tmb te merezco por que te hago bien y por que me encantas tal cual sos amor mio, te re amo la verdad y jamas veas que no me mereces por que si me mereces, mereces a alguien que te haga sentir bien y alguien que te hace cambiar la forma de como amar y todo eso lo hago yo (eso creo wey :'v)
+        </p>
+      </article>
+    </section>
+
+    <section id="fotos">
+    <h2>Nuestras fotos</h2>
+    <div class="gallery">
+
+      <img src="imgs/us/foto1.png" alt="Foto 1">
+      <img src="imgs/us/foto2.png" alt="Foto 2">
+      <img src="imgs/us/foto3.png" alt="Foto 3">
+      <img src="imgs/us/foto4.png" alt="Foto 4">
+      <img src="imgs/us/foto7.png" alt="Foto 5">
+      <img src="imgs/us/foto8.png" alt="Foto 6">
+      <img src="imgs/us/foto9.png" alt="Foto 7">
+      <img src="imgs/us/foto10.png" alt="Foto 8">
+      <img src="imgs/us/foto11.png" alt="Foto 9">
+
+    </div>
+    </section>
+      <div class="timeline">
+        <div>
+          <h4>💜 28/8/25</h4>
+          <p>El inicio de esta hermosa historia que recien lleva 1 mes de los tanto que vamos a pasar juntos</p>
+        </div>
+        <div>
+          <h4>💕 La primera salida</h4>
+          <p>Nuestra salida la recuerdo como ayer. Me mandaste un mensaje diciendo "si no soy lo que esperabas no me bloquees" o algo asi, la posta es que cuando lo lei me senti mal ya que me di cuenta que no la pasaste bien en relaciones anteriores o casi algo 
+            pero eso no significa enseñarte a como amar correctamente a la persona que te hace bien y ese bien soy yo <br><br>
+          Literalmente siempre te quiero hacer bien y literalmente nuestra primera salida la pase super bien aun que fue un jueves solo una hora y aun que no lo creas, estuve re nervioso amor pero pasemos a otro momento :3</p>
+        </div>
+        <div>
+          <h4>🌸 La primera vez que veniste a casa</h4>
+          <p>Espero que esto no lo lea nadie de tu familia :'v <br><br>
+            La posta es que la primera vez que veniste estuve re pero re nervioso por que no sabia como le ibas a caer a mi vieja YYYYYY le caiste super mega ultra bieenn, Es la primera vez la veo asi de contenta al yo contar algo sobre vos o lo que sea <br><br>
+            Literalmente cada vez que venis me re gusta que vengas por que literalmente siempre comemos, miramos videos o nos acostamos y hablamos o casi nos quedamos dormido los dos (literalmente)
+          </p>
+        </div>
+      </div>
+
+    <section id="aburrime">
+      <h3>Aburrime?</h3>
+      <article>
+        <p>
+          "pero y si te cansa esperarme o te termino aburriendo?". La posta es que nunca me vas a aburrir y mas alla de lo sexual (lo veo hasta algo secundario) nunca me voy a aburrir. Y la posta es que a mi tener relaciones lo veo muy secundario en verdad, cada vez que tenemos algo de intimidad siempre te pregunto. <br><br>
+           Te pregunto por que si me interesa tu opinion y si me interesa saber si verdaderamente queres hacerlo o no, hacer tal cosa y tal. ¿Por que?, en vez de mandarme asi de una y lastimarte, prefeiro mil veces preguntarte si queres hacer tal cosa y demas por que si me interesa tu opinion y nunca te voy a faltar el respeto cuando vamos a tener intimidad por que no me gustaria hacerte daño. <br><br>
+           Mas alla de lo sexual que lo veia necesario aclarartelo. ¿Algun dia me vas a aburrir?, La posta amor es que nunca me vas aburrir por que cada vez que estoy con vos, cada llamada, cada dia que estoy con vos, cada beso, cada vez que me contas lo que te paso en tu dia, me encanta y eso jamas me va a aburrir y date cuenta que no tengo razones para "aburrime" de vos por que no hay y ademas. Lo veo muy inmaduro aburrirte de una persona la verdad amor. Cada vez que jugamos te juro que me meo de la risa ya que siempre me divierto con vos o mismo cuando miramos a martin gay... JDWKAJDSA, pero bueno amor mioo. Espero ojala a verte aclarartelo en la web y en el textos que te mande esa noche 21/9 YYYYYY <br><br>
+           Te amo (mucho demasiado) y mas que vos seguro
+        </p>
+      </article>
+    </section>
+    <div style="text-align: center; margin: 40px 0;">
+      <img src="./imgs/que le pongo/captura_bien_molona.png" alt="Captura molona" style="max-width:100%; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.1);">
+    </div>
+  </main>
+
+  <footer>
+    <p>Hecho con 💕 para vos | Siempre juntos ✨</p>
+  </footer>
+
+  <button id="topBtn">↑</button>
+
+  <script>
+    const images = document.querySelectorAll('.gallery img');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    images.forEach(img => observer.observe(img));
+
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+    topBtn.onclick = function() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+  </script>
+</body>
+</html>
